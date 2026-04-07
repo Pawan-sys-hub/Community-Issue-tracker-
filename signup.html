@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - NagrikSewa</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="icon" type="image/x-icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
+</head>
+
+<body>
+  <div class="auth-page">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <a href="index.html" class="logo" style="justify-content: center; margin-bottom: 1rem;">
+            <i class="fas fa-hands-helping"></i>
+            <span class="logo-text">Nagrik<span class="logo-highlight">Sewa</span></span>
+          </a>
+          <h1>Create Account</h1>
+          <p>Join us to start reporting community issues</p>
+        </div>
+
+        <!-- Notification Container -->
+        <div id="notificationContainer"></div>
+
+        <form id="signupForm" class="auth-form">
+          <div class="form-group">
+            <label for="fullName" class="form-label">Full Name <span class="required">*</span></label>
+            <div class="input-group">
+              <i class="fas fa-user input-icon"></i>
+<input type="text" 
+       id="fullName" 
+       name="fullName" 
+       class="form-input" 
+       required
+       pattern="[A-Za-z\s]+"
+       title="Only letters and spaces allowed"
+       placeholder="Enter your full name">
+                       
+            </div>
+            <div class="error-message" id="fullNameError"></div>
+          </div>
+
+ <div class="form-group">
+            <label for="phone" class="form-label">CITIZENSHIP <span class="required">*</span></label>
+            <div class="input-group">
+              <i class="fas fa-id-card input-icon"></i>
+              <input type="text" id="citizenship" name="citizenship" class="form-input" required
+                placeholder="Enter your citizenship">
+            </div>
+            <div class="error-message" id="citizenshipError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address <span class="required">*</span></label>
+            <div class="input-group">
+              <i class="fas fa-envelope input-icon"></i>
+              <input type="email" id="email" name="email" class="form-input" required placeholder="Enter your email">
+            </div>
+            <div class="error-message" id="emailError"></div>
+          </div>
+          
+          <div class="form-group">
+            <label for="phone" class="form-label">Phone Number  <span class="required">*</span> </label>
+            <div class="input-group">
+              <i class="fas fa-phone input-icon"></i>
+              <input type="tel" id="phone" name="phone" class="form-input" placeholder="Enter your phone number">
+            </div>
+            <div class="error-message" id="phoneError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="form-label">Password <span class="required">*</span></label>
+            <div class="input-group">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" id="password" name="password" class="form-input" required
+                placeholder="Create a password">
+            </div>
+            <div class="password-strength" id="passwordStrength">
+              <div class="password-strength-bar" id="passwordStrengthBar"></div>
+            </div>
+            <div class="password-strength-text" id="passwordStrengthText"></div>
+            <div class="error-message" id="passwordError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword" class="form-label">Confirm Password <span class="required">*</span></label>
+            <div class="input-group">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" required
+                placeholder="Confirm your password">
+            </div>
+            <div class="error-message" id="confirmPasswordError"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="remember-me">
+              <input type="checkbox" id="terms" name="terms" required>
+              <span>I agree to the <a href="#" style="color: var(--primary-600); font-weight: 600;">Terms and
+                  Conditions</a></span>
+            </label>
+            <div class="error-message" id="termsError"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-submit">
+            <i class="fas fa-user-plus"></i>
+            Create Account
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          Already have an account?<a href="login.html">Sign in</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api-config.js"></script>
+    <script src="js/utils.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

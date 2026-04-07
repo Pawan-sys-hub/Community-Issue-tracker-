@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - NagrikSewa</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="icon" type="image/x-icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
+</head>
+
+<body class="admin-body">
+  <!-- Admin Navigation -->
+  <nav class="navbar navbar-admin">
+    <div class="container nav-container">
+      <div class="nav-left">
+        <a href="index.html" class="logo">
+          <i class="fas fa-hands-helping"></i>
+          <span class="logo-text">Nagrik<span class="logo-highlight">Sewa</span></span>
+        </a>
+        <span class="admin-badge">Admin Panel</span>
+      </div>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="admin.html" class="nav-link active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+          <li><a href="profile.html" class="nav-link"><i class="fas fa-user"></i> Profile</a></li>
+          <li class="user-menu">
+            <a href="#" class="nav-link user-profile">
+              <div class="user-avatar-small" id="adminAvatar">A</div>
+              <span id="adminName">Admin User</span>
+              <i class="fas fa-chevron-down"></i>
+            </a>
+            <div class="dropdown-menu">
+              <a href="profile.html"><i class="fas fa-user"></i> My Profile</a>
+              <div class="dropdown-divider"></div>
+              <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <button class="nav-toggle" id="navToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Admin Sidebar -->
+  <div class="admin-container">
+    <aside class="admin-sidebar">
+      <div class="sidebar-header">
+        <h3><i class="fas fa-bars"></i> Navigation</h3>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="menu-item active">
+          <a href="#">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="#">
+            <i class="fas fa-list-alt"></i>
+            <span>All Issues</span>
+            <span class="badge" id="sidebarAllCount">0</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="#">
+            <i class="fas fa-clock"></i>
+            <span>Pending Issues</span>
+            <span class="badge badge-warning" id="sidebarPendingCount">0</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="#">
+            <i class="fas fa-tools"></i>
+            <span>In Progress</span>
+            <span class="badge badge-info" id="sidebarInProgressCount">0</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="#">
+            <i class="fas fa-check-circle"></i>
+            <span>Resolved</span>
+            <span class="badge badge-success" id="sidebarResolvedCount">0</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="#">
+            <i class="fas fa-users"></i>
+            <span>Users</span>
+            <span class="badge" id="sidebarUsersCount">0</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <div class="container-fluid">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+          <div class="header-left">
+            <h1 class="dashboard-title">Issue Management Dashboard</h1>
+            <p class="dashboard-subtitle">Monitor and manage community issues efficiently</p>
+          </div>
+          <div class="header-right">
+            <button class="btn btn-outline" id="refreshBtn">
+              <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card stat-card-primary">
+            <div class="stat-icon">
+              <i class="fas fa-list-alt"></i>
+            </div>
+            <div class="stat-content">
+              <h3 class="stat-number" id="statTotal">0</h3>
+              <p class="stat-label">Total Issues</p>
+            </div>
+            <div class="stat-trend">
+              <i class="fas fa-arrow-up"></i> <span id="trendTotal">0</span>%
+            </div>
+          </div>
+          <div class="stat-card stat-card-warning">
+            <div class="stat-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-content">
+              <h3 class="stat-number" id="statPending">0</h3>
+              <p class="stat-label">Pending Issues</p>
+            </div>
+            <div class="stat-trend">
+              <i class="fas fa-arrow-down"></i> <span id="trendPending">0</span>%
+            </div>
+          </div>
+          <div class="stat-card stat-card-info">
+            <div class="stat-icon">
+              <i class="fas fa-tools"></i>
+            </div>
+            <div class="stat-content">
+              <h3 class="stat-number" id="statInProgress">0</h3>
+              <p class="stat-label">In Progress</p>
+            </div>
+            <div class="stat-trend">
+              <i class="fas fa-arrow-up"></i> <span id="trendInProgress">0</span>%
+            </div>
+          </div>
+          <div class="stat-card stat-card-success">
+            <div class="stat-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-content">
+              <h3 class="stat-number" id="statResolved">0</h3>
+              <p class="stat-label">Resolved</p>
+            </div>
+            <div class="stat-trend">
+              <i class="fas fa-arrow-up"></i> <span id="trendResolved">0</span>%
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="filters-section">
+          <div class="filter-group">
+            <label for="categoryFilter"><i class="fas fa-filter"></i> Category</label>
+            <select id="categoryFilter" class="form-select">
+              <option value="all">All Categories</option>
+              <option value="Roads">Roads & Transportation</option>
+              <option value="Water">Water Supply</option>
+              <option value="Electricity">Electricity</option>
+              <option value="Waste">Waste Management</option>
+              <option value="Parks">Parks & Public Spaces</option>
+              <option value="Safety">Public Safety</option>
+              <option value="Healthcare">Healthcare Facilities</option>
+              <option value="Education">Education Infrastructure</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="statusFilter"><i class="fas fa-tag"></i> Status</label>
+            <select id="statusFilter" class="form-select">
+              <option value="all">All Status</option>
+              <option value="pending">Pending</option>
+              <option value="in-progress">In Progress</option>
+              <option value="resolved">Resolved</option>
+            </select>
+          </div>
+          <div class="filter-group search-group">
+            <label for="searchInput"><i class="fas fa-search"></i> Search</label>
+            <div class="search-box">
+              <input type="text" id="searchInput" placeholder="Search issues..." class="search-input">
+              <button class="search-btn" id="searchBtn">
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Issues Table -->
+        <div class="table-section">
+          <div class="table-header">
+            <h2 class="table-title">
+              <i class="fas fa-table"></i>
+              Issues List
+            </h2>
+            <div class="table-actions">
+              <span class="table-info">
+                Showing <span id="showingCount">0</span> of <span id="totalCount">0</span> issues
+              </span>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="issues-table" id="issuesTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Reporter</th>
+                  <th>Phone</th>
+                  <th>Category</th>
+                  <th>Description</th>
+                  <th>Location</th>
+                  <th>Photo</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="issuesTableBody">
+                <tr>
+                  <td colspan="8" style="text-align: center; padding: 3rem;">
+                    <i class="fas fa-inbox" style="font-size: 3rem; color: var(--text-tertiary);"></i>
+                    <p style="color: var(--text-tertiary); margin-top: 1rem;">No issues found</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal for Edit Issue -->
+  <div class="modal" id="issueModal">
+    <div class="modal-content modal-lg">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Edit Issue</h2>
+        <button class="modal-close" id="modalClose">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="issueForm">
+          <input type="hidden" id="issueId" name="id">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="issueName" class="form-label">Full Name <span class="required">*</span></label>
+              <input type="text" id="issueName" name="name" class="form-input" required placeholder="Enter full name"
+                disabled>
+            </div>
+            <div class="form-group">
+              <label for="issuePhone" class="form-label">Phone Number</label>
+              <input type="text" id="issuePhone" name="phone" class="form-input" placeholder="Reporter phone" disabled>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Submitted Photo</label>
+            <div id="issuePhotoPreview" style="margin-bottom:0.5rem;"></div>
+          </div>
+          <div class="form-group">
+            <label for="issueCategory" class="form-label">Category <span class="required">*</span></label>
+            <select id="issueCategory" name="category" class="form-select" required disabled>
+              <option value="">Select category</option>
+              <option value="Roads">Roads & Transportation</option>
+              <option value="Water">Water Supply</option>
+              <option value="Electricity">Electricity</option>
+              <option value="Waste">Waste Management</option>
+              <option value="Parks">Parks & Public Spaces</option>
+              <option value="Safety">Public Safety</option>
+              <option value="Healthcare">Healthcare Facilities</option>
+              <option value="Education">Education Infrastructure</option>
+              <option value="Other">Others</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="issueDescription" class="form-label">Description <span class="required">*</span></label>
+            <textarea id="issueDescription" name="description" class="form-input" rows="4" required
+              placeholder="Describe the issue in detail" disabled></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="issueStatus" class="form-label">Status <span class="required">*</span></label>
+              <select id="issueStatus" name="status" class="form-select" required>
+                <option value="pending">Pending</option>
+                <option value="in-progress">In Progress</option>
+                <option value="resolved">Resolved</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="issueDate" class="form-label">Date Reported</label>
+              <input type="text" id="issueDate" name="date" class="form-input" disabled>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="issueLocation" class="form-label">Address / Location</label>
+            <input type="text" id="issueLocation" name="location" class="form-input" placeholder="Enter address"
+              disabled>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" id="cancelModalBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="saveIssueBtn">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal for Delete -->
+  <div class="modal modal-sm" id="deleteConfirmModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Confirm Delete</h3>
+        <button class="modal-close" id="deleteModalClose">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to delete this issue? This action cannot be undone.</p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="cancelDeleteBtn">Cancel</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api-config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+
+</html>

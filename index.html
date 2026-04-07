@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NagrikSewa - Report Community Issues</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="icon" type="image/x-icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-hands-helping"></i>
+        <span class="logo-text">Nagrik<span class="logo-highlight">Sewa</span></span>
+      </a>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="#features" class="nav-link"><i class="fas fa-star"></i> Features</a></li>
+          <li><a href="#about" class="nav-link"><i class="fas fa-info-circle"></i> About</a></li>
+          <li><a href="#contact" class="nav-link"><i class="fas fa-phone"></i> Contact</a></li>
+          <li><a href="login.html" class="nav-link btn btn-outline"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+          <li><a href="signup.html" class="nav-link btn btn-primary"><i class="fas fa-user-plus"></i> Sign Up</a></li>
+        </ul>
+      </div>
+
+      <button class="nav-toggle" id="navToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">Community Issue Tracker</h1>
+        <p class="hero-subtitle">Report, track, and resolve community issues efficiently. Your voice matters in building
+          a better neighborhood.</p>
+        <div class="hero-actions">
+          <a href="#report" class="btn btn-primary btn-lg"><i class="fas fa-plus-circle"></i> Report Issue</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <i class="fas fa-flag"></i>
+          <div class="stat-content">
+            <span class="stat-number" id="totalIssues">0</span>
+            <span class="stat-label">Issues Reported</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-check-circle"></i>
+          <div class="stat-content">
+            <span class="stat-number" id="resolvedIssues">0</span>
+            <span class="stat-label">Issues Resolved</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-users"></i>
+          <div class="stat-content">
+            <span class="stat-number" id="activeUsers">0</span>
+            <span class="stat-label">Active Users</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Issue Report Form -->
+  <section class="section" id="report">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Report a Community Issue</h2>
+        <p class="section-subtitle">Help us improve our community by reporting issues you encounter. Fill out the form
+          below and our team will address it promptly.</p>
+      </div>
+
+      <!-- Notification Container -->
+      <div id="notificationContainer"></div>
+
+      <div class="form-card">
+        <form id="issueForm" class="issue-form">
+          <div class="form-grid">
+            <!-- Personal Information -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <i class="fas fa-user-circle"></i>
+                Personal Information
+              </h3>
+              <div class="form-group">
+                <label for="name" class="form-label">Full Name <span class="required">*</span></label>
+                <div class="input-group">
+                  <i class="fas fa-user input-icon"></i>
+                  <input type="text" id="name" name="name" class="form-input" required
+                    placeholder="Enter your full name">
+                </div>
+                <div class="error-message" id="nameError"></div>
+              </div>
+              <div class="form-group">
+                <label for="email" class="form-label">Email Address <span class="required">*</span></label>
+                <div class="input-group">
+                  <i class="fas fa-envelope input-icon"></i>
+                  <input type="email" id="email" name="email" class="form-input" required
+                    placeholder="Enter your email address">
+                </div>
+                <div class="error-message" id="emailError"></div>
+              </div>
+            </div>
+
+            <!-- Issue Details -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <i class="fas fa-exclamation-triangle"></i>
+                Issue Details
+              </h3>
+              <div class="form-group">
+                <label for="category" class="form-label">Issue Category <span class="required">*</span></label>
+                <div class="input-group">
+                  <i class="fas fa-tag input-icon"></i>
+                  <select id="category" name="category" class="form-input" required>
+                    <option value="" disabled selected>Select a category</option>
+                    <option value="Roads">Roads & Transportation</option>
+                    <option value="Water">Water Supply</option>
+                    <option value="Electricity">Electricity</option>
+                    <option value="Waste">Waste Management</option>
+                    <option value="Parks">Parks & Public Spaces</option>
+                    <option value="Safety">Public Safety</option>
+                    <option value="Healthcare">Healthcare Facilities</option>
+                  <option value="Education">Education Infrastructure</option>
+                  <option value="Other">Others</option>
+
+                  </select>
+                </div>
+                <div class="error-message" id="categoryError"></div>
+              </div>
+              <div class="form-group">
+                <label for="description" class="form-label">Description <span class="required">*</span></label>
+                <div class="input-group">
+                  <i class="fas fa-align-left input-icon"></i>
+                  <textarea id="description" name="description" class="form-input textarea" rows="4" required
+                    placeholder="Please provide a detailed description of the issue"></textarea>
+                </div>
+                <div class="error-message" id="descriptionError"></div>
+              </div>
+            </div>
+
+            <!-- Location & Photo -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <i class="fas fa-map-marker-alt"></i>
+                Location & Photo
+              </h3>
+              <div class="form-group">
+                <label for="location" class="form-label">Location <span class="required">*</span></label>
+                <div class="input-group">
+                  <i class="fas fa-map-pin input-icon"></i>
+                  <input type="text" id="location" name="location" class="form-input" required
+                    placeholder="Enter address or location details">
+                </div>
+                <div class="error-message" id="locationError"></div>
+              </div>
+              <div class="form-group">
+                <label for="photo" class="form-label">Upload Photo <span class="required">*</span></label>
+                <div class="file-upload-area" id="fileUploadArea">
+                  <input type="file" id="photo" name="photo" accept="image/*" class="file-input" required>
+                  <div class="file-upload-content">
+                    <i class="fas fa-cloud-upload-alt file-upload-icon"></i>
+                    <p class="file-upload-text">Drag & drop or <span class="file-upload-browse">browse</span> to upload
+                    </p>
+                    <p class="file-upload-subtext">Required — Supports JPG, PNG up to 5MB</p>
+                  </div>
+                </div>
+                <div class="file-info" id="fileInfo">No file selected</div>
+                <div class="error-message" id="photoError"></div>
+              </div>
+
+              <!-- Photo Preview -->
+              <div class="photo-preview-container" id="photoPreviewContainer">
+                <div class="photo-preview-header">
+                  <h4>Photo Preview</h4>
+                  <button type="button" class="btn-remove" id="removePhotoBtn">
+                    <i class="fas fa-times"></i>
+                  </button>
+                </div>
+                <div class="photo-preview" id="photoPreview">
+                  <i class="fas fa-image preview-placeholder-icon"></i>
+                  <p class="preview-placeholder-text">No photo selected</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-submit">
+              <i class="fas fa-paper-plane"></i>
+              Submit Issue Report
+            </button>
+            <button type="reset" class="btn btn-outline btn-reset" id="resetBtn">
+              <i class="fas fa-redo"></i>
+              Reset Form
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section section-alt" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Why Choose NagrikSewa?</h2>
+        <p class="section-subtitle">Our platform offers comprehensive tools for community issue management</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-bullhorn"></i>
+          </div>
+          <h3 class="feature-title">Easy Reporting</h3>
+          <p class="feature-description">Simple and intuitive interface to report issues with photos and location
+            details.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3 class="feature-title">Real-time Tracking</h3>
+          <p class="feature-description">Track the status of your reported issues in real-time with notifications.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3 class="feature-title">Community Driven</h3>
+          <p class="feature-description">Collaborate with neighbors and vote on priority issues in your area.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3 class="feature-title">Secure & Private</h3>
+          <p class="feature-description">Your data is protected with enterprise-grade security measures.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <a href="index.html" class="footer-logo">
+            <i class="fas fa-hands-helping"></i>
+            <span>Nagrik<span class="logo-highlight">Sewa</span></span>
+          </a>
+          <p class="footer-description">Empowering communities through efficient issue tracking and resolution.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3 class="footer-heading">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="#">Roads & Transportation</a></li>
+            <li><a href="#">Water Supply</a></li>
+            <li><a href="#">Electricity</a></li>
+            <li><a href="#">Waste Management</a></li>
+            <li><a href="#">Public Safety</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3 class="footer-heading">Contact Us</h3>
+          <ul class="footer-contact">
+            <li><i class="fas fa-map-marker-alt"></i> Kathmandu, Nepal</li>
+            <li><i class="fas fa-phone"></i> +977 1-1234567</li>
+            <li><i class="fas fa-envelope"></i> support@nagriksewa.gov.np</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 NagrikSewa Community Issue Tracker. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api-config.js"></script>
+    <script src="js/utils.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
